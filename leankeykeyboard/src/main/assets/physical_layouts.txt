@@ -1,0 +1,109 @@
+# Physical (hardware) keyboard layouts used by LeanKeyboardF.
+#
+# The layout that is used follows the language currently selected on the
+# on-screen keyboard (switch it with Alt+Shift / Ctrl+Shift or the language
+# key). The section name is the language code of the keyboard, e.g. [ru].
+# A language without a section here (and all other keys) falls back to the
+# built-in US layout, so Shift, digits and punctuation always work.
+#
+# Every layer is written as 4 rows, in the order of a standard ANSI keyboard:
+#   row 1:  `  1 2 3 4 5 6 7 8 9 0  -  =                (13 keys)
+#   row 2:  q w e r t y u i o p  [  ]  \                 (13 keys)
+#   row 3:  a s d f g h j k l  ;  '                      (11 keys)
+#   row 4:  z x c v b n m  ,  .  /                      (10 keys)
+# Layers: n1..n4 = normal, s1..s4 = with Shift, a1..a4 = with Alt / AltGr
+# (optional; without it Alt+E, Alt+L and Alt+Y type the euro, pound and yen signs).
+# Tokens are separated by spaces. A token can be several characters, can use a
+# four digit hex escape (backslash, the letter u, then the hex digits) for
+# marks that are hard to type, and "<>" means "not defined": a missing Shift
+# token falls back to the normal token of the same layout, a missing normal
+# token falls back to the US layout.
+# Caps Lock is applied automatically to letters that have an upper case.
+# Checked against published layout data: ru, uk, fa. The others follow the standard
+# Windows layouts from memory and may need small corrections - edit this file and rebuild.
+# An optional line "sp: token" sets the text typed by Shift+Space.
+
+[ru]
+n1: ё 1 2 3 4 5 6 7 8 9 0 - =
+n2: й ц у к е н г ш щ з х ъ \
+n3: ф ы в а п р о л д ж э
+n4: я ч с м и т ь б ю .
+s1: Ё ! " № ; % : ? * ( ) _ +
+s2: Й Ц У К Е Н Г Ш Щ З Х Ъ /
+s3: Ф Ы В А П Р О Л Д Ж Э
+s4: Я Ч С М И Т Ь Б Ю ,
+
+[uk]
+n1: ' 1 2 3 4 5 6 7 8 9 0 - =
+n2: й ц у к е н г ш щ з х ї ґ
+n3: ф і в а п р о л д ж є
+n4: я ч с м и т ь б ю .
+s1: ₴ ! " № ; % : ? * ( ) _ +
+s2: Й Ц У К Е Н Г Ш Щ З Х Ї Ґ
+s3: Ф І В А П Р О Л Д Ж Є
+s4: Я Ч С М И Т Ь Б Ю ,
+
+[el]
+n1: ` 1 2 3 4 5 6 7 8 9 0 - =
+n2: ; ς ε ρ τ υ θ ι ο π [ ] \
+n3: α σ δ φ γ η ξ κ λ ΄ '
+n4: ζ χ ψ ω β ν μ , . /
+s1: ~ ! @ # $ % ^ & * ( ) _ +
+s2: : ΅ Ε Ρ Τ Υ Θ Ι Ο Π { } |
+s3: Α Σ Δ Φ Γ Η Ξ Κ Λ ¨ "
+s4: Ζ Χ Ψ Ω Β Ν Μ < > ?
+
+[he]
+n1: ; 1 2 3 4 5 6 7 8 9 0 - =
+n2: / ' ק ר א ט ו ן ם פ ] [ \
+n3: ש ד ג כ ע י ח ל ך ף ,
+n4: ז ס ב ה נ מ צ ת ץ .
+s1: ~ ! @ # $ % ^ & * ) ( _ +
+s2: <> <> <> <> <> <> <> <> <> <> } { |
+s3: <> <> <> <> <> <> <> <> <> : "
+s4: <> <> <> <> <> <> <> > < ?
+
+[ar]
+n1: ذ 1 2 3 4 5 6 7 8 9 0 - =
+n2: ض ص ث ق ف غ ع ه خ ح ج د \
+n3: ش س ي ب ل ا ت ن م ك ط
+n4: ئ ء ؤ ر \u0644\u0627 ى ة و ز ظ
+s1: \u0651 ! @ # $ % ^ & * ) ( _ +
+s2: \u064E \u064B \u064F \u064C \u0644\u0625 إ \u2018 \u00F7 \u00D7 \u061B < > |
+s3: \u0650 \u064D ] [ \u0644\u0623 أ \u0640 \u060C / : "
+s4: ~ \u0652 } { \u0644\u0622 آ \u2019 , . \u061F
+
+[fa]
+# Windows "Persian" layout (Western digits). Shift+Space types a half-space (ZWNJ).
+# For the "Persian (Standard)" layout with Persian digits, use this first row instead:
+#   n1: \u00F7 \u06F1 \u06F2 \u06F3 \u06F4 \u06F5 \u06F6 \u06F7 \u06F8 \u06F9 \u06F0 - =
+n1: \u00F7 1 2 3 4 5 6 7 8 9 0 - =
+n2: ض ص ث ق ف غ ع ه خ ح ج چ پ
+n3: ش س ی ب ل ا ت ن م ک گ
+n4: ظ ط ز ر ذ د ئ و . /
+s1: \u00D7 ! @ # $ % ^ & * ) ( _ +
+s2: \u064B \u064C \u064D \uFDFC \u060C \u061B , ] [ \ } { |
+s3: \u064E \u064F \u0650 \u0651 ۀ آ \u0640 « » : "
+s4: \u0629 \u064A ژ ؤ \u0625 \u0623 ء < > \u061F
+a1: <> \u200D \u200C \u200E <> <> <> <> <> <> <> <> <>
+sp: \u200C
+
+[ka]
+n1: ` 1 2 3 4 5 6 7 8 9 0 - =
+n2: ქ წ ე რ ტ ყ უ ი ო პ [ ] \
+n3: ა ს დ ფ გ ჰ ჯ კ ლ ; '
+n4: ზ ხ ც ვ ბ ნ მ , . /
+s1: ~ ! @ # $ % ^ & * ( ) _ +
+s2: ქ ჭ ე ღ თ ყ უ ი ო პ { } |
+s3: ა შ დ ფ გ ჰ ჟ კ ლ : "
+s4: ძ ხ ჩ ვ ბ ნ მ < > ?
+
+[th]
+n1: _ ๅ / - ภ ถ ุ ึ ค ต จ ข ช
+n2: ๆ ไ ำ พ ะ ั ี ร น ย บ ล ฃ
+n3: ฟ ห ก ด เ ้ ่ า ส ว ง
+n4: ผ ป แ อ ิ ื ท ม ใ ฝ
+s1: % + ๑ ๒ ๓ ๔ ู ฿ ๕ ๖ ๗ ๘ ๙
+s2: ๐ " ฎ ฑ ธ ํ ๊ ณ ฯ ญ ฐ , ฅ
+s3: ฤ ฆ ฏ โ ฌ ็ ๋ ษ ศ ซ .
+s4: ( ) ฉ ฮ ฺ ์ ? ฒ ฬ ฦ
